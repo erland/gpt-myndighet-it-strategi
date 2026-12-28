@@ -2,12 +2,13 @@ schema_version: 1
 project:
   id: it-strategen-myndigheter
   name: IT-strategen för myndigheter
+  version: 0.2.0
 plan:
   path: docs/development-plan.md
-  total_steps: 36
+  total_steps: 37
 progress:
-  current_phase: plugin_modernization_gpt_builder_1_5_1
-  current_step: 36
+  current_phase: migration_1_7_1_host_review
+  current_step: 37
   last_completed_step: 36
   completed_steps:
   - 1
@@ -53,13 +54,16 @@ progress:
   - 35
   - 36
 state:
-  overall: pass
+  overall: pending_host_review
   blocking_issues: []
-  warnings: []
+  warnings:
+  - 9 historiska dubbleringar i gamla distributionskällor
+  - PR-CI och värdtest ej körda
 next_step:
-  recommended: validate_and_merge
-  title: Validera GPT Byggaren 1.5.1 OpenAI Plugin
-  reason: OpenAI Plugin är implementerad som ready_runtime_dependent peer-runtime enligt GPT Byggaren 1.5.1 och ska verifieras av aktuell PR-CI.
+  recommended: validate_pr_and_hosts
+  title: Granska migrationen och kör CI/värdtest
+  reason: Lokal paketvalidering bevisar inte faktisk webbresearch eller persistent
+    state.
 resume:
   supported: true
   required_files:
@@ -68,8 +72,28 @@ resume:
   - docs/development-plan.md
   - STATUS.md
   - PROJECT.md
-  human_readable_status: Steg 1–36 är fortsatt baslinje. GPT Byggaren 1.5.1-pluginjusteringen är implementerad och valideras i aktuell PR.
+  human_readable_status: Steg 37 lokalt migrerat; värdtest och PR-CI väntar.
 validation:
+  last_result: local_pass_host_unverified
+  checks:
+  - canonical_engine_selftest
+  - project_lint
+  - schema_validation
+  - research_tests
+  - strategic_derivation_tests
+  - end_to_end_reference
+  - source_hygiene
+  - canonical_lint
+  - canonical_six_target_build
+  - distribution_validation
+  - generated_delivery_validation
+  - package_parity
+  - sha256_integrity
+project_hygiene:
+  last_result: pass_with_documented_historical_duplicates
+  mode: full
+  report: docs/migration-1.7.1.md
+historical_validation_0_1_0:
   last_result: pass
   checks:
   - project_lint
@@ -234,7 +258,5 @@ validation:
   - stable_release_version_contract
   - stable_release_artifact_integrity_contract
   - stable_release_documentation_contract
-project_hygiene:
-  last_result: pass
-  mode: full
-  report: docs/project-hygiene-report.md
+delivery:
+  mode: github

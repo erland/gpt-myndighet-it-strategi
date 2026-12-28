@@ -912,4 +912,15 @@ Verifiera hela migreringen från rent checkout till releaseartefakter.
 
 ## Migrationsstatus
 
-Migrering till GPT Byggaren 1.5.0 pågår från den stabila basen 0.1.0. Steg 33 är aktuellt.
+Historik: steg 33–36 tillhör 0.1.0-baslinjen.
+
+
+## Steg 37 – Migrering till GPT Byggaren 1.7.1 (0.2.0)
+
+- [x] Inventera källprojekt och mappa tidigare runtime-kontrakt.
+- [x] Installera och självtesta originalmotorn 1.7.1.
+- [x] Bygg sex distributioner från en gemensam kanonisk beteendekälla.
+- [x] Granska dokumentation, byggskript och filbevarande.
+- [x] Kör lokal käll-, domän-, paket- och paritetsverifiering.
+- [ ] Kör GitHub PR-CI samt värdtest av research, persistent state och rapportleverans.
+- [ ] Bedöm release readiness; därefter produktutveckling i 0.2.x.

@@ -1,101 +1,44 @@
 name: CI
-
 on:
   push:
-    branches: ["main"]
+    branches: [main]
   pull_request:
   workflow_dispatch:
-
 permissions:
   contents: read
-
 jobs:
   validate:
-    name: Validate and build
     runs-on: ubuntu-latest
     timeout-minutes: 10
-
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: requirements-ci.txt
-
-      - name: Install validation dependencies
-        run: python -m pip install -r requirements-ci.txt
-
-      - name: Project lint
-        run: python scripts/validate-project.py
-
-      - name: Validate schemas
-        run: python scripts/validate-schemas.py
-
-      - name: Research and source tests
-        run: python scripts/run-research-source-tests.py
-
-      - name: Strategic derivation tests
-        run: python scripts/run-strategic-derivation-tests.py
-
-      - name: End-to-end tests
-        run: python scripts/run-end-to-end-tests.py
-
-      - name: Runtime parity
-        run: python scripts/validate-runtime-parity.py
-
-      - name: Source hygiene before build
-        run: python scripts/validate-hygiene.py
-
-      - name: Build Chat ZIP
-        run: python scripts/build-chat-zip.py
-
-      - name: Build Custom GPT ZIP
-        run: python scripts/build-custom-gpt.py
-
-      - name: Build OpenAI Plugin ZIP
-        run: python scripts/build-openai-plugin.py
-
-      - name: Validate OpenAI Plugin ZIP
-        shell: bash
+      - run: python -m pip install -r requirements-ci.txt
+      - name: Source and domain tests
         run: |
-          VERSION="$(cat VERSION)"
-          python scripts/validate-openai-plugin.py "dist/it-strategen-myndigheter-openai-plugin-${VERSION}.zip"
-
-      - name: Validate distribution artifacts
-        shell: bash
+          python scripts/validate-project.py
+          python scripts/validate-hygiene.py
+          python scripts/validate-schemas.py
+          python scripts/run-research-source-tests.py
+          python scripts/run-strategic-derivation-tests.py
+          python scripts/run-end-to-end-tests.py
+          python scripts/lint_gpt_project.py
+      - name: Canonical build and validation (GPT Byggaren 1.7.1)
         run: |
-          set -euo pipefail
-          VERSION="$(cat VERSION)"
-          test -s "dist/it-strategen-myndigheter-chat-${VERSION}.zip"
-          test -s "dist/it-strategen-myndigheter-chat-${VERSION}.zip.sha256"
-          test -s "dist/it-strategen-myndigheter-custom-gpt-${VERSION}.zip"
-          test -s "dist/it-strategen-myndigheter-custom-gpt-${VERSION}.zip.sha256"
-          test -s "dist/it-strategen-myndigheter-openai-plugin-${VERSION}.zip"
-          test -s "dist/it-strategen-myndigheter-openai-plugin-${VERSION}.zip.sha256"
-          unzip -t "dist/it-strategen-myndigheter-chat-${VERSION}.zip"
-          unzip -t "dist/it-strategen-myndigheter-custom-gpt-${VERSION}.zip"
-          unzip -t "dist/it-strategen-myndigheter-openai-plugin-${VERSION}.zip"
-          (cd dist && sha256sum -c "it-strategen-myndigheter-chat-${VERSION}.zip.sha256")
-          (cd dist && sha256sum -c "it-strategen-myndigheter-custom-gpt-${VERSION}.zip.sha256")
-          (cd dist && sha256sum -c "it-strategen-myndigheter-openai-plugin-${VERSION}.zip.sha256")
-
-      - name: Upload runtime artifacts
-        uses: actions/upload-artifact@v4
+          python scripts/build_distributions.py --version "$(cat VERSION)"
+          python scripts/validate_distributions.py
+          python scripts/validate_generated_delivery.py --project-root . --dist-dir dist --version "$(cat VERSION)" --require-current-targets
+          python scripts/validate-migrated-parity.py
+          (cd dist && sha256sum -c SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
         with:
           name: it-strategen-myndigheter-${{ github.sha }}
-          path: |
-            dist/*.zip
-            dist/*.sha256
+          path: dist/*
           if-no-files-found: error
           retention-days: 14
-
-
-      - name: Release readiness
-        run: python scripts/validate-release-readiness.py
-
-      - name: Workflow parity
-        run: python scripts/validate-workflow-parity.py

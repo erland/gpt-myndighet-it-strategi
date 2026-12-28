@@ -1,5 +1,7 @@
 # Project hygiene och dokumentationsgranskning – steg 26
 
+> Historisk rapport för 0.1.0. Aktuell bygg- och verifieringsstatus för 0.2.0 finns i [migrationsrapporten](migration-1.7.1.md).
+
 ## Resultat
 
 **Status:** PASS

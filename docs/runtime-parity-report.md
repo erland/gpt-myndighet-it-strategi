@@ -1,5 +1,7 @@
 # Runtime-paritetsrapport – GPT Byggaren 1.5
 
+> Historisk rapport för 0.1.0. Aktuell bygg- och verifieringsstatus för 0.2.0 finns i [migrationsrapporten](migration-1.7.1.md).
+
 ## Slutsats
 
 **Resultat: PASS för aktiva runtimes.** Chat ZIP och Custom GPT representerar samma GPT på beteendenivå. Alla fem registrerade runtimes är nu explicit bedömda enligt GPT Byggaren 1.5.

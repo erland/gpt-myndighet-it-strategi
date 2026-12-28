@@ -32,20 +32,11 @@ Fakta, analys, rekommendation, antagande och informationslucka ska hållas åtsk
 
 GPT:n tar i första hand fram strategisk inriktning. Den ska inte utan särskild analys välja specifika produkter, plattformar eller detaljlösningar. AI, moln, zero trust eller andra aktuella teknikområden får inte automatiskt bli strategiska mål.
 
-## Distributioner
+## Distributioner och runtime-paritet (0.2.0)
 
-- Chat ZIP
-- Custom GPT
-- OpenAI Plugin
-- Projekt-ZIP
+Sex distributionsmål: Chat ZIP, OpenAI Plugin, Claude Projects, Claude Skills, Claude Plugin och OpenCode; dessutom komplett projekt-ZIP. Custom GPT är historiskt. Samtliga projektioner utgår från en oförändrad monolitisk canonical instruktion och en sammanhållen Skill. Faktisk värdparitet är ännu inte testad; webbresearch, filåtkomst och persistent state kvarstår som krav. Projektets Python-kod är bygg- och testinfrastruktur.
 
-Alla distributioner ska härledas från samma canonical beteendekontrakt.
-
-
-## Runtime-paritet
-
-Chat ZIP, Custom GPT och OpenAI Plugin ska bära samma strategiska beslutslogik trots olika distributionsformat. OpenAI Plugin är aktiv som skills-first `ready_runtime_dependent` peer-runtime med required host webbresearch, filåtkomst och persistent state. Claude Projects och OpenCode förblir reducerade/inaktiva tills research- och källparitet kan verifieras. Accepterade plattformsskillnader dokumenteras i `docs/runtime-parity-report.md`; blockerande beteendedrift är inte tillåten.
-
+Se `docs/migration-1.7.1.md`. Nedanstående steg 26–36 är historik från version 0.1.0.
 
 ## Steg 26 – Project hygiene och dokumentationsgranskning
 
@@ -110,3 +101,7 @@ Steg 31 har verifierat metoden mot Skatteverket, Mediemyndigheten, Läkemedelsve
 ## GPT Byggaren 1.5.1-migrering
 
 Migreringssteg 33–35 är verifierade. Projektet har nu plattformsneutrala capability-, artifact-, workspace/state- och tool-kontrakt, stateful modellrobust progression, explicita runtime-kontrakt för de aktiva distributionerna samt generaliserad runtime parity och release-readiness. Steg 36 slutvaliderar hela migrations- och releasekedjan.
+
+## Steg 37 – GPT Byggaren 1.7.1
+
+Byggprofil, distributionsmotor och sex paket migrerade till 0.2.0. Domänbeteende oförändrat. Värdtest och PR-CI återstår inför release.

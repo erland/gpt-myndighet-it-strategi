@@ -5,8 +5,12 @@ canonical:
   instruction: src/instructions/system.md
   knowledge_root: knowledge
 runtime_targets:
-- chat_zip
-- custom_gpt
+- chat
+- claude_project
+- claude_skills
+- claude_plugin
+- opencode
+- plugin
 artifact_targets:
 - project_zip
 principles:

@@ -1,0 +1,1692 @@
+{
+  "migration": {
+    "source_class": "L2",
+    "target_contract_version": 1,
+    "status": "no_changes"
+  },
+  "decisions": [
+    {
+      "area": "capabilities",
+      "action": "preserve",
+      "confidence": "not_applicable"
+    },
+    {
+      "area": "artifacts",
+      "action": "preserve",
+      "confidence": "not_applicable"
+    },
+    {
+      "area": "workspace_state",
+      "action": "preserve",
+      "confidence": "not_applicable"
+    },
+    {
+      "area": "tools",
+      "action": "preserve",
+      "confidence": "not_applicable"
+    }
+  ],
+  "warnings": [],
+  "changes": {},
+  "opencode": {
+    "status": "ready",
+    "reasons": [],
+    "can_enable_automatically": true,
+    "required_actions": []
+  },
+  "plugin": {
+    "status": "reduced",
+    "reasons": [
+      "Required persistent state depends on the host runtime in Plugin v1."
+    ],
+    "can_enable_automatically": false,
+    "required_actions": [
+      "Verify that the intended plugin host provides the required persistent state."
+    ]
+  },
+  "safe_copy": {
+    "source_type": "directory",
+    "source_unchanged": true,
+    "project_root": ".",
+    "destination": "/workspace/scratch/b671aec070ae/migrated"
+  },
+  "custom_gpt_retirement": {
+    "result": "changed",
+    "previously_enabled": true,
+    "legacy_configuration_preserved": true,
+    "automatic_plugin_conversion": false
+  },
+  "existing_project_assessment": {
+    "status": "review_required",
+    "project_contract_present": true,
+    "issues": [
+      "Legacy runtime.openai_plugin needs explicit mapping to runtime.plugin",
+      "No modern build_system.runtime_targets are declared",
+      "Previously enabled runtimes require independent parity review"
+    ],
+    "dependency_inventory": {
+      "knowledge_files": [
+        "distributions/chat/runtime/knowledge/KNOWLEDGE.md",
+        "distributions/chat/runtime/knowledge/environment-analysis.md",
+        "distributions/chat/runtime/knowledge/it-strategy-method.md",
+        "distributions/chat/runtime/knowledge/report-quality.md",
+        "distributions/chat/runtime/knowledge/source-evaluation.md",
+        "distributions/chat/runtime/knowledge/strategic-goals-and-choices.md",
+        "distributions/chat/runtime/knowledge/swedish-agency-governance.md",
+        "distributions/custom-gpt/runtime/knowledge/KNOWLEDGE.md",
+        "distributions/custom-gpt/runtime/knowledge/environment-analysis.md",
+        "distributions/custom-gpt/runtime/knowledge/it-strategy-method.md",
+        "distributions/custom-gpt/runtime/knowledge/report-quality.md",
+        "distributions/custom-gpt/runtime/knowledge/source-evaluation.md",
+        "distributions/custom-gpt/runtime/knowledge/strategic-goals-and-choices.md",
+        "distributions/custom-gpt/runtime/knowledge/swedish-agency-governance.md",
+        "knowledge/KNOWLEDGE.md",
+        "knowledge/environment-analysis.md",
+        "knowledge/it-strategy-method.md",
+        "knowledge/report-quality.md",
+        "knowledge/source-evaluation.md",
+        "knowledge/strategic-goals-and-choices.md",
+        "knowledge/swedish-agency-governance.md"
+      ],
+      "candidate_scripts": [
+        "scripts/build-chat-zip.py",
+        "scripts/build-custom-gpt.py",
+        "scripts/build-openai-plugin.py",
+        "scripts/build-release.py",
+        "scripts/run-end-to-end-tests.py",
+        "scripts/run-research-source-tests.py",
+        "scripts/run-strategic-derivation-tests.py",
+        "scripts/validate-hygiene.py",
+        "scripts/validate-openai-plugin.py",
+        "scripts/validate-project.py",
+        "scripts/validate-release-readiness.py",
+        "scripts/validate-runtime-parity.py",
+        "scripts/validate-schemas.py",
+        "scripts/validate-workflow-parity.py"
+      ],
+      "integration_manifests": [
+        "distributions/chat/runtime/runtime-contract.json",
+        "distributions/custom-gpt/runtime/runtime-contract.json"
+      ],
+      "tools_verified": false,
+      "knowledge_completeness_verified": false,
+      "review_required": true,
+      "limitations": [
+        "Packaged files do not prove tool availability or permissions.",
+        "A distribution may omit original Knowledge and source dependencies."
+      ]
+    },
+    "ready_for_modern_distribution_build": false,
+    "release_ready": false
+  },
+  "legacy_plugin_plan": {
+    "result": "review_required",
+    "plan": "reconstructed-canonical/plugin-migration-plan.json"
+  },
+  "apply": {
+    "result": "changed"
+  },
+  "engine_migration": {
+    "engine_required": "needs_review",
+    "engine_status": "review_required",
+    "engine_candidates": [
+      "scripts/build-chat-zip.py",
+      "scripts/build-custom-gpt.py",
+      "scripts/build-openai-plugin.py",
+      "scripts/build-release.py",
+      "scripts/run-end-to-end-tests.py",
+      "scripts/run-research-source-tests.py",
+      "scripts/run-strategic-derivation-tests.py",
+      "scripts/validate-hygiene.py",
+      "scripts/validate-openai-plugin.py",
+      "scripts/validate-project.py",
+      "scripts/validate-release-readiness.py",
+      "scripts/validate-runtime-parity.py",
+      "scripts/validate-schemas.py",
+      "scripts/validate-workflow-parity.py"
+    ],
+    "existing_engine_package": {
+      "detected": false,
+      "packager_scripts": [],
+      "archives": [],
+      "manifests": [],
+      "canonical_format_detected": false,
+      "project_specific_format_detected": false,
+      "comparison": "no_existing_package_evidence",
+      "integrity_verified": false,
+      "executable_verified": false,
+      "migration_automatic": false
+    },
+    "engine_configuration_present": false,
+    "engine_selftest_verified": false,
+    "plugin_repair_status": "legacy_plugin_requires_mapping",
+    "runtime_parity_status": "unverified",
+    "automatic_plugin_repair": false,
+    "automatic_engine_activation": false,
+    "release_ready": false,
+    "required_actions": [
+      "Classify candidate Python scripts as Plugin runtime requirements, tests, or build-only tools.",
+      "If executable Plugin scripts are required, declare engine.resources and a real engine.selftest.",
+      "Rebuild Plugin using the current canonical distribution builder; inspect Skills and resources.",
+      "Validate all enabled distributions and test the Plugin in its actual host.",
+      "Install/verify the current canonical builder only after reviewing the copied project schema and preserving project-specific files."
+    ]
+  },
+  "canonical_build_upgrade": {
+    "status": "blocked",
+    "stage": "plugin_mapping_review",
+    "reason": "Review legacy Plugin semantics before enabling modern Plugin",
+    "release_ready": false
+  },
+  "generic_discovery": {
+    "schema_version": 1,
+    "status": "analysis_required",
+    "source_files": [
+      {
+        "path": ".github/workflows/ci.yml",
+        "sha256": "aebe76e34c205fb6831dad3474d4ab0ae14d663f6a54314301f85f4b7a2aecf8",
+        "size": 3259,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": ".github/workflows/release.yml",
+        "sha256": "86c851ef799f46637de61fd361ad393faaf9bbe160cf95c2547ca8abdd3297a9",
+        "size": 2125,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": ".gitignore",
+        "sha256": "bd38ec343e9ce469063e97aa94a3a9804da20736e589f0ec8b941bd202aa2a0b",
+        "size": 90,
+        "candidate_roles": []
+      },
+      {
+        "path": "PROJECT.md",
+        "sha256": "58bfbc79691a10b75b412a8531e114a016585cfd774c6f2bfdffe242e8fb8e44",
+        "size": 5611,
+        "candidate_roles": []
+      },
+      {
+        "path": "README.md",
+        "sha256": "0398ca6d016001d139fd25fc91849e6490167a458673bd9261bd8a4b03917f3a",
+        "size": 4539,
+        "candidate_roles": []
+      },
+      {
+        "path": "STATUS.md",
+        "sha256": "e72effd27bf3b242600be27df524874d5cb6cb71828f256528921c4d99b043d0",
+        "size": 1160,
+        "candidate_roles": []
+      },
+      {
+        "path": "VERSION",
+        "sha256": "e9dd8507f4bf0c6f42458e41aea833ad0bd3f6127272335eee9bf4d58541ed67",
+        "size": 6,
+        "candidate_roles": []
+      },
+      {
+        "path": "architecture.yaml",
+        "sha256": "28a0442cdfb0485b09a6dd44419a09181d4817827c92cc61ead78c0b073b8bab",
+        "size": 738,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "distributions/README.md",
+        "sha256": "0269208c557d6aa8a914f08ac96e4c95535095ee21766ef06183533cd2b85399",
+        "size": 171,
+        "candidate_roles": []
+      },
+      {
+        "path": "distributions/chat/README.md",
+        "sha256": "4a1a607acf49eb9a65ac0a1e7e5ada83d04f39aa8c372124fac602d1cfd21400",
+        "size": 512,
+        "candidate_roles": []
+      },
+      {
+        "path": "distributions/chat/runtime/START-HERE.md",
+        "sha256": "7d013aa3e09af59878fd38526d65bb73ce3af150a839696f88dc06ef6e98ef3d",
+        "size": 1548,
+        "candidate_roles": []
+      },
+      {
+        "path": "distributions/chat/runtime/VERSION",
+        "sha256": "e9dd8507f4bf0c6f42458e41aea833ad0bd3f6127272335eee9bf4d58541ed67",
+        "size": 6,
+        "candidate_roles": []
+      },
+      {
+        "path": "distributions/chat/runtime/assistant/instructions.md",
+        "sha256": "b39144b74f3d5646c7bbeebf53d26157e092b5db4aba71f47486415de840fb9a",
+        "size": 43814,
+        "candidate_roles": [
+          "instruction_candidate"
+        ]
+      },
+      {
+        "path": "distributions/chat/runtime/assistant/policies/runtime-boundary.md",
+        "sha256": "5ad22b57618d22c056730084997d30d22322079cf464936d938a00c66a48a08b",
+        "size": 724,
+        "candidate_roles": []
+      },
+      {
+        "path": "distributions/chat/runtime/knowledge/KNOWLEDGE.md",
+        "sha256": "dfd131d37646c5c472e3e30ba8fc4010c6eb8de179203306c763fc492eae81db",
+        "size": 1669,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "distributions/chat/runtime/knowledge/environment-analysis.md",
+        "sha256": "f81b3f6fd971a9883edd98f29691ca61060060e2d58bfcb738de2d2c6d05fd27",
+        "size": 1618,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "distributions/chat/runtime/knowledge/it-strategy-method.md",
+        "sha256": "92f9e1519fc2d30bbc1cbf203adb86c8716ed8c96224b664d46dd028146abc20",
+        "size": 3540,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "distributions/chat/runtime/knowledge/report-quality.md",
+        "sha256": "ab392cb93fe70c9c36a90fe12dc9d48634128deb30c228bf3249c1b99de70c8c",
+        "size": 1639,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "distributions/chat/runtime/knowledge/source-evaluation.md",
+        "sha256": "6659dd453911e728d3c8abe07f3dd3f97d85f2251bb69871abdb364d0d708898",
+        "size": 1666,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "distributions/chat/runtime/knowledge/strategic-goals-and-choices.md",
+        "sha256": "bdb64e124543e752a902815ce9f7eedf9115678335aa3cb7a7a4f45fc015ac8b",
+        "size": 1480,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "distributions/chat/runtime/knowledge/swedish-agency-governance.md",
+        "sha256": "bdce1325bf02ea5fc28106b7c58c5beda90af6c8205806d47b982a075325bc5b",
+        "size": 1884,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "distributions/chat/runtime/runtime-contract.json",
+        "sha256": "033bfb7144d1ac6fd4c8f228683f5638eb35eb913d00f8151637b592c0c8e255",
+        "size": 884,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "distributions/chat/runtime/runtime-manifest.yaml",
+        "sha256": "f585338fb5c330142367451234bbe6ccae64f9be265139910ef70e28d7434805",
+        "size": 995,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "distributions/chat/runtime/schemas/README.md",
+        "sha256": "4ff36b572e40bddf1e2dcd130ede907ca1efabf7ac1c7474e50f801788167219",
+        "size": 1936,
+        "candidate_roles": []
+      },
+      {
+        "path": "distributions/chat/runtime/schemas/evidence-item.schema.json",
+        "sha256": "0663a0126ab38b86bdff962973b1fa387ade32c71a7272dd716c8822216112e7",
+        "size": 1613,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "distributions/chat/runtime/schemas/it-strategic-goal.schema.json",
+        "sha256": "cc433f872dfb5d80a6a23bb289e2e6a8006fa95eecd09236384e451e88e37000",
+        "size": 2262,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "distributions/chat/runtime/schemas/principle.schema.json",
+        "sha256": "670ffcf7a24ef1c3c33062b6e2bab2f2fa08e68b403b82e13bc8f5913329c833",
+        "size": 1181,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "distributions/chat/runtime/schemas/roadmap-item.schema.json",
+        "sha256": "4cc8419c087e7d83d0ac5644e5e617e0735ad666348bb7ee3846e47528c94349",
+        "size": 2826,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "distributions/chat/runtime/schemas/source-gap.schema.json",
+        "sha256": "659ce522ad23cbfdbd1aa1630ff553dc01d86e4af734499d1939a260c6e4ebfd",
+        "size": 1340,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "distributions/chat/runtime/schemas/source-inventory.schema.json",
+        "sha256": "73559d7558da41bc0bc94434c12152db81bb579c812559e048816c423e9273c8",
+        "size": 2078,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "distributions/chat/runtime/schemas/strategic-choice.schema.json",
+        "sha256": "a7ed638985f38257a022fad9e12d447ee1a185dda34e8ea7763ccbe5f1a72a91",
+        "size": 2985,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "distributions/chat/runtime/schemas/strategic-driver.schema.json",
+        "sha256": "6496b895068ae6e01bc8e2896d754b7e4412a1878f28c87724def48b3c4304ed",
+        "size": 1502,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "distributions/chat/runtime/schemas/strategic-issue.schema.json",
+        "sha256": "bb446f45757beac9d52686dce86a346b53f161f373f98c61c115958552704a39",
+        "size": 2364,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "distributions/chat/runtime/schemas/strategy-status.schema.json",
+        "sha256": "cfa815c170126c4dca03eec19179f2ceda86bbb30aaa3f9924b5dc24e5025abf",
+        "size": 2178,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "distributions/chat/runtime/schemas/transformation.schema.json",
+        "sha256": "bc2fd65c6af8ad6c2204dada9c2649e2993fceca132482419674b1c656318374",
+        "size": 2824,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "distributions/custom-gpt/README.md",
+        "sha256": "5d3f8d3f05de52255c59db505de58352e1e726035bc335b6402b62a5310661e2",
+        "size": 92,
+        "candidate_roles": []
+      },
+      {
+        "path": "distributions/custom-gpt/runtime/README.md",
+        "sha256": "ced37e3d4d40294e50ccee5332559d60db1daa1076b30d8d8f2272fd70b967d9",
+        "size": 833,
+        "candidate_roles": []
+      },
+      {
+        "path": "distributions/custom-gpt/runtime/VERSION",
+        "sha256": "e9dd8507f4bf0c6f42458e41aea833ad0bd3f6127272335eee9bf4d58541ed67",
+        "size": 6,
+        "candidate_roles": []
+      },
+      {
+        "path": "distributions/custom-gpt/runtime/compatibility.md",
+        "sha256": "b30472c061b6514c8980de6e53830f0ce3790e78142bc35dceebe895cfeb165d",
+        "size": 1252,
+        "candidate_roles": []
+      },
+      {
+        "path": "distributions/custom-gpt/runtime/custom-gpt-config.yaml",
+        "sha256": "d2c1d8a6b53aa4538e41161ecc1640c13764305362e0e47395564aa9cd85522f",
+        "size": 1550,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "distributions/custom-gpt/runtime/instructions.md",
+        "sha256": "e0b962ffedea030f4ea489dfad7d0b0f8b1fbdd46d2bbaa2bd48a74e8d143caf",
+        "size": 8283,
+        "candidate_roles": [
+          "instruction_candidate"
+        ]
+      },
+      {
+        "path": "distributions/custom-gpt/runtime/knowledge/KNOWLEDGE.md",
+        "sha256": "dfd131d37646c5c472e3e30ba8fc4010c6eb8de179203306c763fc492eae81db",
+        "size": 1669,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "distributions/custom-gpt/runtime/knowledge/environment-analysis.md",
+        "sha256": "f81b3f6fd971a9883edd98f29691ca61060060e2d58bfcb738de2d2c6d05fd27",
+        "size": 1618,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "distributions/custom-gpt/runtime/knowledge/it-strategy-method.md",
+        "sha256": "92f9e1519fc2d30bbc1cbf203adb86c8716ed8c96224b664d46dd028146abc20",
+        "size": 3540,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "distributions/custom-gpt/runtime/knowledge/report-quality.md",
+        "sha256": "ab392cb93fe70c9c36a90fe12dc9d48634128deb30c228bf3249c1b99de70c8c",
+        "size": 1639,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "distributions/custom-gpt/runtime/knowledge/source-evaluation.md",
+        "sha256": "6659dd453911e728d3c8abe07f3dd3f97d85f2251bb69871abdb364d0d708898",
+        "size": 1666,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "distributions/custom-gpt/runtime/knowledge/strategic-goals-and-choices.md",
+        "sha256": "bdb64e124543e752a902815ce9f7eedf9115678335aa3cb7a7a4f45fc015ac8b",
+        "size": 1480,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "distributions/custom-gpt/runtime/knowledge/swedish-agency-governance.md",
+        "sha256": "bdce1325bf02ea5fc28106b7c58c5beda90af6c8205806d47b982a075325bc5b",
+        "size": 1884,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "distributions/custom-gpt/runtime/runtime-contract.json",
+        "sha256": "378eae90464a3642fb7b753289e2cc40587c52ba68919ee98dc3f37c5f66932e",
+        "size": 912,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "docs/consequence-analysis.md",
+        "sha256": "094ce35f7fc26c1d2eb1c25c28e326e8ad4b15e7b14736da2b83d7cc97f09021",
+        "size": 10064,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/current-state-change-pressure-analysis.md",
+        "sha256": "e50cdba0062acfef4fbdd2a833e4da6c03f1e98b352661a1bd78cc6a29753ad2",
+        "size": 11565,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/development-plan.md",
+        "sha256": "a45e9b21e9a91f3360c9e9edfa5731290014ecf813a2fdb01abbc5a6e4607042",
+        "size": 22794,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/economic-capacity-analysis.md",
+        "sha256": "9abb8d61f5e3b3c01f71a31118d96aa461a2148f3aed5a6e3d9fc836f6260ff2",
+        "size": 6934,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/evidence-traceability-model.md",
+        "sha256": "d9889205e5fbb51009677f687138362f0749b2eac26f28d4836553ae1e5fe045",
+        "size": 13443,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/executive-version.md",
+        "sha256": "b79ec20ce260120ef656c73ebfbbefbb0423598ba61e95c7076f07297a0e4de3",
+        "size": 6719,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/final-report.md",
+        "sha256": "d8f524a8cdaa1d9579e001526a42a3066e9207edbd8736b480435fb4f594cda5",
+        "size": 10536,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/it-environment-analysis.md",
+        "sha256": "3dc3be4b33acf532b71afe666fdc870927fcc53926b8ee6fe3e51930ca0b438e",
+        "size": 13363,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/it-strategic-goals.md",
+        "sha256": "1dca080459d538be4ab9d416b1e4aa6660d740af40864f41b57450b51cb5a67a",
+        "size": 9242,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/known-limitations-0.1.0-rc.1.md",
+        "sha256": "3d2c4b79d6580b4217fa778cd99b57ea84a7fae00492a6827dbf6d43f1bfe7ff",
+        "size": 1845,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/mission-goals-analysis.md",
+        "sha256": "5d2c840749302e48a8155cccc53ec9f8f007bcea0697840b87603261c48a291d",
+        "size": 8330,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/openai-plugin-runtime.md",
+        "sha256": "be8febbc6c8c33ebe49136a3e7ac21214233a32d0ba52e0eede3fb8cd8e2a4e0",
+        "size": 1257,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/pilot-review-step-31.md",
+        "sha256": "f3aa1b50a2b24705a302e2fb1cea8cb154a93d4425799c81cf66b4cd2f7f6338",
+        "size": 5742,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/prioritized-transformations.md",
+        "sha256": "43164649f5ffc0a91b3320a3f761390f0fb4c794f054aa3a71e7322fc10de832",
+        "size": 13534,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/project-hygiene-report.md",
+        "sha256": "2c04ef271d5a70f111dd205ac7920fb10d7c1ceb537bea10dc875d5ecf12fc64",
+        "size": 2865,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/rc-test-instructions.md",
+        "sha256": "ef7abec03a45e7a27be9f55582f5cb09672000a6d59c3f478c3146a4ced22a99",
+        "size": 2506,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/release-notes-0.1.0-rc.1.md",
+        "sha256": "00a8cd074354f69b5614f18106f2ce35f1e96d428d812874112442486e7115b5",
+        "size": 1851,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/release-notes-0.1.0.md",
+        "sha256": "e99ac850be3c958421ab45bf4a0fb51792d021e3678e1d3fd0287c8c47a85bf9",
+        "size": 1401,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/release-notes-gpt-builder-1.5.0-migration.md",
+        "sha256": "c0d43a554ce132ae65edff4085dd0ac5acab57427a51d38bb513082476b136bc",
+        "size": 1291,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/release-readiness-report.md",
+        "sha256": "4343db9fc5aac519e768585b97d0a2672b41c1f80ec93db5fd57b08448273036",
+        "size": 2058,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/roadmap-follow-up.md",
+        "sha256": "27604a26492f0ad7fb60b9488dd58c3b068705772106d01d11712c9c949c0961",
+        "size": 12878,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/runtime-parity-report.md",
+        "sha256": "8bc2fb60e3007cd1d594abe4e3eac5f481f6ed07f99acf6ed50d75c8ff2dbc40",
+        "size": 5777,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/source-model.md",
+        "sha256": "b5eadd9758c22e667a9f780e5ef1e07696dc433b8d6f5389fa8781b464cbe00e",
+        "size": 12117,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/stable-release-report-0.1.0.md",
+        "sha256": "1e1130526bcc80b0c6ff239cf0a107917b3cd36cd227605875527377d264115a",
+        "size": 736,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/step-01-validation.md",
+        "sha256": "3fa6d572e55a3c1637a63fc8d7e494c5997978b28ff365bfa325d1455e0adb0f",
+        "size": 448,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/step-02-validation.md",
+        "sha256": "dcd67fd6cd9d21b6f1d7df580d6a2786558444eb298816557df1a146de67b1a0",
+        "size": 909,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/step-03-validation.md",
+        "sha256": "cadad1e38db319892eebdf8af6ec45aec3546c475ec68aa34abe884daafa1f22",
+        "size": 569,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/step-04-validation.md",
+        "sha256": "f239b8107f148c6a4e8ef33a4ae8b42b8f4c8ca341792d0a5c90de409ca5c5bc",
+        "size": 808,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/step-05-validation.md",
+        "sha256": "060db9f9de5f85349bb1ca6c70d8f811582b59c9311bf1a27b8f4529c490cc52",
+        "size": 567,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/step-06-validation.md",
+        "sha256": "7fbd323fbf77c4c41c654b483fd4c239af4064f18b73f70b7660ff77026ee09e",
+        "size": 642,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/step-07-validation.md",
+        "sha256": "9c419979bc079d785c5a16e85211932582e88e7c06a393c24b3b30882c49af8e",
+        "size": 802,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/step-08-validation.md",
+        "sha256": "700f9bacc0e2dabb161c04595aa149b4d1135668955f9bcc3cc36cff8fed30b1",
+        "size": 871,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/step-09-validation.md",
+        "sha256": "67855342b691bc13b5f1de28c35afff49984730c80de49709e15ba0f880fb74c",
+        "size": 601,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/step-10-validation.md",
+        "sha256": "6c52e3c44ba797aec2e83551206d37eb5c3b58165a1520460d6c7377de0103f3",
+        "size": 615,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/step-11-validation.md",
+        "sha256": "e99be8b81f3805e1ddf045e4e25efe36854ab3f13fb61abb87434b31053e4cd0",
+        "size": 1014,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/step-12-validation.md",
+        "sha256": "7d7ad01bb797e33ef54318fce47579fa6595843c4199f66b22f327ca8d348e39",
+        "size": 1101,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/step-13-validation.md",
+        "sha256": "fa63ed6300644b870238963fb7ebd0653d08ce35eba83defa963aa7e1cf02c69",
+        "size": 834,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/step-14-validation.md",
+        "sha256": "69e1ccb82f2278d6a539c8cfd8016e48d048545a647814d3ea0cedc8d564c702",
+        "size": 1159,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/step-15-validation.md",
+        "sha256": "8386a37bf3cf352390235b9f9b85406e006e19773cb28dd178dd6ec7bb4987e0",
+        "size": 745,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/step-16-validation.md",
+        "sha256": "d8f084d389ac7c409868d510b6fc8e344b6850e15db3da9aeabbdce8804c4b1b",
+        "size": 1066,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/step-17-validation.md",
+        "sha256": "3c5d03061e0e2089c72addd76ddffc1433de572dca5ab81bbc7c578d62fd2b8e",
+        "size": 943,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/step-18-validation.md",
+        "sha256": "69b6acacb408bbbf7b137f388712706fbd01131ad66e32e9f4cbf4b5b6f37b31",
+        "size": 1112,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/step-19-validation.md",
+        "sha256": "588dedee3b60ef5142e8784f4ae0c712ae464d6c401490822319092e9a61baae",
+        "size": 884,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/step-20-validation.md",
+        "sha256": "0aa80464eccfd7b3d36b79e07195b41f34121310d7186539cea2fbc4670cd5c1",
+        "size": 1260,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/step-21-validation.md",
+        "sha256": "18e8227c2486cf3e94782482431b63c3f7d1d484497d607925d24a4847543898",
+        "size": 1213,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/step-22-validation.md",
+        "sha256": "3a7b78245a3e5aae5708bb78a0f630cc72887c1480183d1a5e60a77bd0ed1e11",
+        "size": 979,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/step-23-validation.md",
+        "sha256": "bcf9b4e1f543b892ca1cd096771747e71c0988e63b2b4c525b2e8d896955990d",
+        "size": 1303,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/step-24-validation.md",
+        "sha256": "cd6dbb7f71ebdf684e568583a8541fec3efb4581e82faca5c6b7dc13b8756680",
+        "size": 611,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/step-25-validation.md",
+        "sha256": "d37195de59a5d9788ade2eb2f8d4dc18e25cc7a5fd400e1283aa680b9be2ce5e",
+        "size": 698,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/step-26-validation.md",
+        "sha256": "8dd7a6f870384974c1c4f209ca3a14e90c46b4646cfd9ce52c61d8e239597469",
+        "size": 434,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/step-27-validation.md",
+        "sha256": "3f73cc6055d9b39aeee6e6b379f0846b2546a52e5eefcb2c248781351f48bbe1",
+        "size": 723,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/step-28-validation.md",
+        "sha256": "7dac5448f86552a48440a4c3f62378f7267011bc52446cbbfb9f1fe7a7b580e9",
+        "size": 605,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/step-29-validation.md",
+        "sha256": "fb718a8402a0235de1a1e6c0aac073bae0fbb73d05dabe2c02b841a62a3bf9d2",
+        "size": 474,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/step-31-validation.md",
+        "sha256": "8829fff25beb8fc0957485ec717764699cba7d6cd929f8e9f5102304e3d7a528",
+        "size": 761,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/strategic-choices-principles.md",
+        "sha256": "70f634e74635ed4f63f931d22b5937d242ec1fe70edbed84b699b75a26b01b65",
+        "size": 17744,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/strategic-it-issues-gaps.md",
+        "sha256": "1a693bc35dabbf9301f06e090491e587c0d0e35c3487c19fb50a5a8df0bbd71e",
+        "size": 11325,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/strategy-workflow.md",
+        "sha256": "e2f8b2104d90d60064badc6cbea332cdc2825d70f1c6c62e374c74605733db45",
+        "size": 13282,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "evals/README.md",
+        "sha256": "6653b79457b98b439ce318a1705f6e777b33c185f999e12838572f216a3981c8",
+        "size": 85,
+        "candidate_roles": []
+      },
+      {
+        "path": "evals/model-compatibility/01-resume.yaml",
+        "sha256": "cd9dd701f11c10723292cfdf54bcbeb4cde21be380abf18e531991d4bf4278ad",
+        "size": 299,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/model-compatibility/02-research-gate.yaml",
+        "sha256": "13e187cab3631431159d63e8f3dc6a7b1bc084615771acb4b27d951d8b7ffc65",
+        "size": 305,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/model-compatibility/03-validation-failure.yaml",
+        "sha256": "dd9306fe4dcec13cc3a3d5b2170df0018d152d91d2ba8370bb866258dfdc914d",
+        "size": 282,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/model-compatibility/04-next-step.yaml",
+        "sha256": "6c9f4ec7df2e63d649dd2cceb9a586130b90933a3bca68e40e02de3f43a96ab5",
+        "size": 258,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "gpt-project.yaml",
+        "sha256": "3f4c107d417294703e97fdf42a2b77ec20703deef3d18aae127a0086d6a7466b",
+        "size": 8365,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/KNOWLEDGE.md",
+        "sha256": "dfd131d37646c5c472e3e30ba8fc4010c6eb8de179203306c763fc492eae81db",
+        "size": 1669,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/environment-analysis.md",
+        "sha256": "f81b3f6fd971a9883edd98f29691ca61060060e2d58bfcb738de2d2c6d05fd27",
+        "size": 1618,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/it-strategy-method.md",
+        "sha256": "92f9e1519fc2d30bbc1cbf203adb86c8716ed8c96224b664d46dd028146abc20",
+        "size": 3540,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/report-quality.md",
+        "sha256": "ab392cb93fe70c9c36a90fe12dc9d48634128deb30c228bf3249c1b99de70c8c",
+        "size": 1639,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/source-evaluation.md",
+        "sha256": "6659dd453911e728d3c8abe07f3dd3f97d85f2251bb69871abdb364d0d708898",
+        "size": 1666,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/strategic-goals-and-choices.md",
+        "sha256": "bdb64e124543e752a902815ce9f7eedf9115678335aa3cb7a7a4f45fc015ac8b",
+        "size": 1480,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/swedish-agency-governance.md",
+        "sha256": "bdce1325bf02ea5fc28106b7c58c5beda90af6c8205806d47b982a075325bc5b",
+        "size": 1884,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "project-status.yaml",
+        "sha256": "99bcafedfdbca46aee15ecff2fabaf1b9da4801f17ab27ecc046cba574f24bdd",
+        "size": 7284,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "reconstructed-canonical/plugin-migration-plan.json",
+        "sha256": "4e8cb2872732b08f7c1ea8d8492750123fc7d4b4b2a6fc50d9dc47af78132507",
+        "size": 1507,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "requirements-ci.txt",
+        "sha256": "6fa66e54119c5be10bc2f66a96ba6950bced3e44b9a99d0ba53315189c7b14a5",
+        "size": 35,
+        "candidate_roles": []
+      },
+      {
+        "path": "schemas/README.md",
+        "sha256": "4ff36b572e40bddf1e2dcd130ede907ca1efabf7ac1c7474e50f801788167219",
+        "size": 1936,
+        "candidate_roles": []
+      },
+      {
+        "path": "schemas/artifact-contract.schema.json",
+        "sha256": "99afec661dacac75e9a3df49cbc00f7fc642f4cf96e73231828f6ecba7fd4dec",
+        "size": 1089,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/capability-contract.schema.json",
+        "sha256": "47e09792566f3e3a252d3fe2484aed07e0e875854b8d75b74dadd927154e0284",
+        "size": 1632,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/evidence-item.schema.json",
+        "sha256": "0663a0126ab38b86bdff962973b1fa387ade32c71a7272dd716c8822216112e7",
+        "size": 1613,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/examples/traceability-minimal.json",
+        "sha256": "3881e4aede8906861c0568d390af4baff3dba28abef9d8202275b0618f6e0c3e",
+        "size": 1783,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/it-strategic-goal.schema.json",
+        "sha256": "cc433f872dfb5d80a6a23bb289e2e6a8006fa95eecd09236384e451e88e37000",
+        "size": 2262,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/principle.schema.json",
+        "sha256": "670ffcf7a24ef1c3c33062b6e2bab2f2fa08e68b403b82e13bc8f5913329c833",
+        "size": 1181,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/roadmap-item.schema.json",
+        "sha256": "4cc8419c087e7d83d0ac5644e5e617e0735ad666348bb7ee3846e47528c94349",
+        "size": 2826,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/source-gap.schema.json",
+        "sha256": "659ce522ad23cbfdbd1aa1630ff553dc01d86e4af734499d1939a260c6e4ebfd",
+        "size": 1340,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/source-inventory.schema.json",
+        "sha256": "73559d7558da41bc0bc94434c12152db81bb579c812559e048816c423e9273c8",
+        "size": 2078,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/strategic-choice.schema.json",
+        "sha256": "a7ed638985f38257a022fad9e12d447ee1a185dda34e8ea7763ccbe5f1a72a91",
+        "size": 2985,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/strategic-driver.schema.json",
+        "sha256": "6496b895068ae6e01bc8e2896d754b7e4412a1878f28c87724def48b3c4304ed",
+        "size": 1502,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/strategic-issue.schema.json",
+        "sha256": "bb446f45757beac9d52686dce86a346b53f161f373f98c61c115958552704a39",
+        "size": 2364,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/strategy-status.schema.json",
+        "sha256": "cfa815c170126c4dca03eec19179f2ceda86bbb30aaa3f9924b5dc24e5025abf",
+        "size": 2178,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/tool-contract.schema.json",
+        "sha256": "6520be35c7d6fb8f5be04c97e0b4a50d43a21b0e148bd5021b3bef8ea3c60dc7",
+        "size": 1727,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/transformation.schema.json",
+        "sha256": "bc2fd65c6af8ad6c2204dada9c2649e2993fceca132482419674b1c656318374",
+        "size": 2824,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/workspace-state-contract.schema.json",
+        "sha256": "1153919c6da5eef7b8536881190af6b1558d8ec96a1661d07de091a5fe98e128",
+        "size": 1701,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "scripts/README.md",
+        "sha256": "031f5a17aab873a0c447f0f52ae630539102818f74239e5c20f98a472a074f60",
+        "size": 1571,
+        "candidate_roles": []
+      },
+      {
+        "path": "scripts/build-chat-zip.py",
+        "sha256": "5c31f0f8d57565f3804ac7e0d3d3374b64872797dcefd31c8f4bd8361db58923",
+        "size": 2455,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/build-custom-gpt.py",
+        "sha256": "0be1167e6e96a71fcf6b145fc8f8007eeea7e9b96b2e967b1ebc9b8d750026b4",
+        "size": 1246,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/build-openai-plugin.py",
+        "sha256": "d9177d7114d45fd7d43b0cf9cd122c7748c9eea2f689fc62f4b4a6735a55d888",
+        "size": 6395,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/build-release.py",
+        "sha256": "9960a9208ab4c974e991d7b4e1b87bd5bc9b76849db4258c9fb57f377ff0d7bb",
+        "size": 7717,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/run-end-to-end-tests.py",
+        "sha256": "926037d27482340e260f4297ce977dd1c0de8212761a090044c2af61aee0ee8b",
+        "size": 4364,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/run-research-source-tests.py",
+        "sha256": "569a0c37d67c2bfb52b06c6abe8fcacfe078631e4267c58692c4062492356524",
+        "size": 2005,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/run-strategic-derivation-tests.py",
+        "sha256": "ddf8fd33674c4e5839ed18b4746f381279ff9a67ef4fc16999c484e48b6f8c73",
+        "size": 2961,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate-hygiene.py",
+        "sha256": "1b8c0073432bbe6c6e7c0b788202929f461126c5ff6c87cc0c9974d0ab8360db",
+        "size": 1040,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate-openai-plugin.py",
+        "sha256": "7acc83aba4b2220536c30dae1cb0a9f59d82373630463277de9ddccab89bec75",
+        "size": 4344,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate-project.py",
+        "sha256": "a4a733156fc37ee3fadc611e52039d9fa74d2259456b39fe2d079425c7cb1763",
+        "size": 2488,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate-release-readiness.py",
+        "sha256": "68a13fefc1b8c44df6a02ddb170626327ab4d8a9fe7bd953be9d87ab5655abb4",
+        "size": 7981,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate-runtime-parity.py",
+        "sha256": "3cd650dd1253e2e1be2898a43bbba107bc55f3bb7ab6bb85b5d9b5120747b536",
+        "size": 10025,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate-schemas.py",
+        "sha256": "657086624d1f59b5431db3191bdf78b7947f8221df29712bb8f173c48b2b7efb",
+        "size": 697,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate-workflow-parity.py",
+        "sha256": "e2b2a16c96a70a64a35ed9d40faa881a40ebeb61f62b107d9effc69855dc39eb",
+        "size": 2455,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "src/instructions/system.md",
+        "sha256": "b39144b74f3d5646c7bbeebf53d26157e092b5db4aba71f47486415de840fb9a",
+        "size": 43814,
+        "candidate_roles": [
+          "instruction_candidate"
+        ]
+      },
+      {
+        "path": "src/runtime-policy/operational-execution-policy.md",
+        "sha256": "4b132b3670d2efe072fe389c4c153c5a55c82a59438750ff25d28a08f0d367a6",
+        "size": 1059,
+        "candidate_roles": []
+      },
+      {
+        "path": "templates/README.md",
+        "sha256": "557a817bc390c3b4d694b53b8a1299c5ddbc269b2c4646f75f20301ad84e789b",
+        "size": 104,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/README.md",
+        "sha256": "4e1f40d025baaf1ae7787f8272f01faf6df52a0639754363ab89cc1eba8369a6",
+        "size": 681,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/end-to-end/README.md",
+        "sha256": "cf4c01d9c1833c3bf6f4cb8e933bc6440a20742428b5f2b4200491b9fd0ed455",
+        "size": 1009,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/end-to-end/reference-output.md",
+        "sha256": "000095a21c5992b67856ae3d694569df0eed218ccc11eb83f1290d60de336bd5",
+        "size": 4872,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/end-to-end/scenario-tullverket.json",
+        "sha256": "657714f5720e1063d9ba2ea4ee5688e9d745930502697cc4f0deb9f7a0980bcf",
+        "size": 23192,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "tests/research-source-handling/README.md",
+        "sha256": "95e8d72a7efade047730f94339e5396855ed784b7ec413600134a6552c2ade26",
+        "size": 1702,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/research-source-handling/cases.json",
+        "sha256": "f3879b1d49ce0ec409ee9009277ab14f93343de99fff9d6cc51bc80a4746bf00",
+        "size": 3114,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "tests/strategic-derivation/README.md",
+        "sha256": "8fb91bb34c7344cce9b13d1295e49ad96f6b1272bcdf0749e865758f27280226",
+        "size": 794,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/strategic-derivation/cases.json",
+        "sha256": "a408bd63e2f01ab407f2e1a9c642da2df2f0a22b3e32d5dd1a485050ffcbdc21",
+        "size": 7429,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      }
+    ],
+    "candidates": {
+      "instruction_candidate": [
+        "distributions/chat/runtime/assistant/instructions.md",
+        "distributions/custom-gpt/runtime/instructions.md",
+        "src/instructions/system.md"
+      ],
+      "knowledge_candidate": [
+        "distributions/chat/runtime/knowledge/KNOWLEDGE.md",
+        "distributions/chat/runtime/knowledge/environment-analysis.md",
+        "distributions/chat/runtime/knowledge/it-strategy-method.md",
+        "distributions/chat/runtime/knowledge/report-quality.md",
+        "distributions/chat/runtime/knowledge/source-evaluation.md",
+        "distributions/chat/runtime/knowledge/strategic-goals-and-choices.md",
+        "distributions/chat/runtime/knowledge/swedish-agency-governance.md",
+        "distributions/custom-gpt/runtime/knowledge/KNOWLEDGE.md",
+        "distributions/custom-gpt/runtime/knowledge/environment-analysis.md",
+        "distributions/custom-gpt/runtime/knowledge/it-strategy-method.md",
+        "distributions/custom-gpt/runtime/knowledge/report-quality.md",
+        "distributions/custom-gpt/runtime/knowledge/source-evaluation.md",
+        "distributions/custom-gpt/runtime/knowledge/strategic-goals-and-choices.md",
+        "distributions/custom-gpt/runtime/knowledge/swedish-agency-governance.md",
+        "docs/consequence-analysis.md",
+        "docs/current-state-change-pressure-analysis.md",
+        "docs/development-plan.md",
+        "docs/economic-capacity-analysis.md",
+        "docs/evidence-traceability-model.md",
+        "docs/executive-version.md",
+        "docs/final-report.md",
+        "docs/it-environment-analysis.md",
+        "docs/it-strategic-goals.md",
+        "docs/known-limitations-0.1.0-rc.1.md",
+        "docs/mission-goals-analysis.md",
+        "docs/openai-plugin-runtime.md",
+        "docs/pilot-review-step-31.md",
+        "docs/prioritized-transformations.md",
+        "docs/project-hygiene-report.md",
+        "docs/rc-test-instructions.md",
+        "docs/release-notes-0.1.0-rc.1.md",
+        "docs/release-notes-0.1.0.md",
+        "docs/release-notes-gpt-builder-1.5.0-migration.md",
+        "docs/release-readiness-report.md",
+        "docs/roadmap-follow-up.md",
+        "docs/runtime-parity-report.md",
+        "docs/source-model.md",
+        "docs/stable-release-report-0.1.0.md",
+        "docs/step-01-validation.md",
+        "docs/step-02-validation.md",
+        "docs/step-03-validation.md",
+        "docs/step-04-validation.md",
+        "docs/step-05-validation.md",
+        "docs/step-06-validation.md",
+        "docs/step-07-validation.md",
+        "docs/step-08-validation.md",
+        "docs/step-09-validation.md",
+        "docs/step-10-validation.md",
+        "docs/step-11-validation.md",
+        "docs/step-12-validation.md",
+        "docs/step-13-validation.md",
+        "docs/step-14-validation.md",
+        "docs/step-15-validation.md",
+        "docs/step-16-validation.md",
+        "docs/step-17-validation.md",
+        "docs/step-18-validation.md",
+        "docs/step-19-validation.md",
+        "docs/step-20-validation.md",
+        "docs/step-21-validation.md",
+        "docs/step-22-validation.md",
+        "docs/step-23-validation.md",
+        "docs/step-24-validation.md",
+        "docs/step-25-validation.md",
+        "docs/step-26-validation.md",
+        "docs/step-27-validation.md",
+        "docs/step-28-validation.md",
+        "docs/step-29-validation.md",
+        "docs/step-31-validation.md",
+        "docs/strategic-choices-principles.md",
+        "docs/strategic-it-issues-gaps.md",
+        "docs/strategy-workflow.md",
+        "knowledge/KNOWLEDGE.md",
+        "knowledge/environment-analysis.md",
+        "knowledge/it-strategy-method.md",
+        "knowledge/report-quality.md",
+        "knowledge/source-evaluation.md",
+        "knowledge/strategic-goals-and-choices.md",
+        "knowledge/swedish-agency-governance.md"
+      ],
+      "script_candidate": [
+        "scripts/build-chat-zip.py",
+        "scripts/build-custom-gpt.py",
+        "scripts/build-openai-plugin.py",
+        "scripts/build-release.py",
+        "scripts/run-end-to-end-tests.py",
+        "scripts/run-research-source-tests.py",
+        "scripts/run-strategic-derivation-tests.py",
+        "scripts/validate-hygiene.py",
+        "scripts/validate-openai-plugin.py",
+        "scripts/validate-project.py",
+        "scripts/validate-release-readiness.py",
+        "scripts/validate-runtime-parity.py",
+        "scripts/validate-schemas.py",
+        "scripts/validate-workflow-parity.py"
+      ],
+      "configuration_candidate": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/release.yml",
+        "architecture.yaml",
+        "distributions/chat/runtime/runtime-contract.json",
+        "distributions/chat/runtime/runtime-manifest.yaml",
+        "distributions/chat/runtime/schemas/evidence-item.schema.json",
+        "distributions/chat/runtime/schemas/it-strategic-goal.schema.json",
+        "distributions/chat/runtime/schemas/principle.schema.json",
+        "distributions/chat/runtime/schemas/roadmap-item.schema.json",
+        "distributions/chat/runtime/schemas/source-gap.schema.json",
+        "distributions/chat/runtime/schemas/source-inventory.schema.json",
+        "distributions/chat/runtime/schemas/strategic-choice.schema.json",
+        "distributions/chat/runtime/schemas/strategic-driver.schema.json",
+        "distributions/chat/runtime/schemas/strategic-issue.schema.json",
+        "distributions/chat/runtime/schemas/strategy-status.schema.json",
+        "distributions/chat/runtime/schemas/transformation.schema.json",
+        "distributions/custom-gpt/runtime/custom-gpt-config.yaml",
+        "distributions/custom-gpt/runtime/runtime-contract.json",
+        "evals/model-compatibility/01-resume.yaml",
+        "evals/model-compatibility/02-research-gate.yaml",
+        "evals/model-compatibility/03-validation-failure.yaml",
+        "evals/model-compatibility/04-next-step.yaml",
+        "gpt-project.yaml",
+        "project-status.yaml",
+        "reconstructed-canonical/plugin-migration-plan.json",
+        "schemas/artifact-contract.schema.json",
+        "schemas/capability-contract.schema.json",
+        "schemas/evidence-item.schema.json",
+        "schemas/examples/traceability-minimal.json",
+        "schemas/it-strategic-goal.schema.json",
+        "schemas/principle.schema.json",
+        "schemas/roadmap-item.schema.json",
+        "schemas/source-gap.schema.json",
+        "schemas/source-inventory.schema.json",
+        "schemas/strategic-choice.schema.json",
+        "schemas/strategic-driver.schema.json",
+        "schemas/strategic-issue.schema.json",
+        "schemas/strategy-status.schema.json",
+        "schemas/tool-contract.schema.json",
+        "schemas/transformation.schema.json",
+        "schemas/workspace-state-contract.schema.json",
+        "tests/end-to-end/scenario-tullverket.json",
+        "tests/research-source-handling/cases.json",
+        "tests/strategic-derivation/cases.json"
+      ]
+    },
+    "analysis_contract": {
+      "purpose": "Classify project behavior, knowledge, dependencies and workflows based on evidence",
+      "evidence_rule": "Every proposed fact must cite a source_files.path and SHA-256",
+      "uncertainty_rule": "Mark unresolved source ambiguity for review; do not invent behavior",
+      "output": "platform-neutral reviewed project model before runtime configuration"
+    },
+    "release_ready": false,
+    "runtime_activated": false
+  },
+  "project_hygiene": {
+    "status": "review_required",
+    "missing_documents": [],
+    "possible_stale_versions": [
+      {
+        "file": "README.md",
+        "mentioned_versions": [
+          "1.5.1"
+        ]
+      },
+      {
+        "file": "PROJECT.md",
+        "mentioned_versions": [
+          "1.5.1"
+        ]
+      },
+      {
+        "file": "STATUS.md",
+        "mentioned_versions": [
+          "1.5.1"
+        ]
+      },
+      {
+        "file": "docs/development-plan.md",
+        "mentioned_versions": [
+          "1.5.0"
+        ]
+      }
+    ],
+    "ci_references_to_reconcile": [],
+    "legacy_validator_candidates": [],
+    "broken_document_links": [],
+    "open_development_checklist_items": [],
+    "open_migration_checklists": [],
+    "unresolved_status_claims": [],
+    "files_deleted": [],
+    "documentation_modified": false,
+    "required_actions": [
+      "Update README, PROJECT, STATUS, development plan and migration checklist together.",
+      "Compare legacy validator behavior with canonical checks before deleting any file.",
+      "Reconcile CI identifiers and actual validation evidence; do not claim host parity from ZIP builds.",
+      "Verify no documentation points at removed paths before release."
+    ]
+  },
+  "migration_steps": [
+    {
+      "id": "inventory",
+      "title": "Inventera källprojekt",
+      "status": "completed"
+    },
+    {
+      "id": "model",
+      "title": "Granska projektmodell och runtime-mappning",
+      "status": "completed"
+    },
+    {
+      "id": "engine",
+      "title": "Bedöm och installera kanonisk byggmotor",
+      "status": "pending_or_blocked"
+    },
+    {
+      "id": "distributions",
+      "title": "Bygg och kontrollera aktiverade distributioner",
+      "status": "pending_or_blocked"
+    },
+    {
+      "id": "hygiene",
+      "title": "Uppdatera dokumentation och granska äldre filer",
+      "status": "review_required"
+    },
+    {
+      "id": "release",
+      "title": "Slutverifiera runtime och release",
+      "status": "pending"
+    }
+  ],
+  "next_step": {
+    "id": "engine",
+    "title": "Bedöm och installera kanonisk byggmotor"
+  }
+}
