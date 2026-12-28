@@ -1,5 +1,7 @@
 # OpenAI Plugin runtime
 
+> Historisk rapport för 0.1.0. Aktuell bygg- och verifieringsstatus för 0.2.0 finns i [migrationsrapporten](migration-1.7.1.md).
+
 IT-strategen för myndigheter distribueras som en skills-first peer-runtime enligt GPT Byggaren 1.5.1.
 
 ## Hostberoenden

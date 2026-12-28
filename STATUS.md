@@ -1,38 +1,13 @@
 # STATUS – IT-strategen för myndigheter
 
-## Aktuell status
+**0.2.0 – migrering till GPT Byggaren 1.7.1.**
 
-**GPT Byggaren 1.5.1 – OpenAI Plugin-justering implementerad och valideras i aktuell PR.**
+Steg 1–36 är historisk baslinje från 0.1.0. Steg 37: källinventering, modern projektmodell, kanonisk motor, sex distributionspaket och dokumentationsgranskning. Källinstruktion, Knowledge, domäntester och kontrakt bevarade.
 
-Den stabila domänversionen **0.1.0** är fortsatt baslinje och strategimetoden är bevarad.
+- Lokal struktur-, domän- och paketverifiering: genomförd.
+- Canonical lint: 0 fel, 9 historiska dupliceringsvarningar.
+- PR-CI och faktisk runtime-/värdverifiering: återstår.
+- Custom GPT: historisk, ej byggmål.
+- Projekt-Engine: ej nödvändig.
 
-## Slutverifiering
-
-- steg 1–36 verifierade
-- project lint: PASS
-- schemas: PASS
-- research/källtester: PASS
-- strategisk härledning: PASS
-- end-to-end: PASS
-- Chat ZIP: PASS
-- Custom GPT: PASS
-- OpenAI Plugin: valideras i aktuell PR
-- runtime parity för fem registrerade runtimes: PASS
-- release-readiness med RC-simulering: PASS
-- CI/release workflow parity: PASS
-- releaseartefakter och checksummor: PASS
-
-## Runtime-status
-
-Aktiva:
-- ChatGPT Chat
-- ChatGPT Custom
-- OpenAI Plugin – ready / ready_runtime_dependent
-
-Bedömda men inaktiva tills research- och källparitet verifierats:
-- Claude Projects
-- OpenCode
-
-## Nästa rekommenderade utvecklingsområde
-
-Pluginjusteringen verifieras av aktuell PR-CI inklusive web/state-fallbacks, pluginpaket, release readiness och delivery metadata. Efter grön CI kan projektet återgå till **0.2.x – verklig användningsutvärdering och rapportexport**.
+Nästa steg: överför källprojektet till en granskningsbar PR, kör CI och verifiera värdarnas webbresearch, filåtkomst, resume och rapportleverans innan release.

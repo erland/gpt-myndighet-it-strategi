@@ -1,74 +1,62 @@
 name: Release build
-
 on:
   release:
     types: [published]
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag to build, e.g. v0.1.0-rc.1"
+        description: Release tag to build
         required: true
         type: string
-
 permissions:
   contents: write
-
 jobs:
   release:
-    name: Build and attach release artifacts
     runs-on: ubuntu-latest
     timeout-minutes: 15
-
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
     steps:
-      - name: Checkout release tag
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           ref: ${{ github.event_name == 'release' && github.event.release.tag_name || inputs.tag }}
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: requirements-ci.txt
-
-      - name: Install build dependencies
-        run: python -m pip install -r requirements-ci.txt
-
-      - name: Resolve release tag
-        id: release_tag
-        shell: bash
+      - run: python -m pip install -r requirements-ci.txt
+      - name: Validate source and domain
+        run: |
+          python scripts/validate-project.py
+          python scripts/validate-hygiene.py
+          python scripts/validate-schemas.py
+          python scripts/run-research-source-tests.py
+          python scripts/run-strategic-derivation-tests.py
+          python scripts/run-end-to-end-tests.py
+          python scripts/lint_gpt_project.py
+      - name: Resolve release version and build
         env:
-          RELEASE_EVENT_TAG: ${{ github.event.release.tag_name }}
-          MANUAL_TAG: ${{ inputs.tag }}
+          TAG: ${{ github.event_name == 'release' && github.event.release.tag_name || inputs.tag }}
         run: |
           set -euo pipefail
-          TAG="${RELEASE_EVENT_TAG:-${MANUAL_TAG:-}}"
-          test -n "$TAG"
-          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
-
-      - name: Build versioned release artifacts
-        run: python scripts/build-release.py --tag "${{ steps.release_tag.outputs.tag }}" --output-dir release-dist
-
-      - name: Verify release checksums
-        shell: bash
-        run: |
-          set -euo pipefail
-          cd release-dist
-          sha256sum -c SHA256SUMS.txt
-          for f in *.zip; do unzip -t "$f" >/dev/null; done
-
-      - name: Upload workflow artifact
-        uses: actions/upload-artifact@v4
+          VERSION="${TAG#v}"
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[A-Za-z0-9.-]+)?$ ]]
+          printf '%s\n' "$VERSION" > VERSION
+          python -c 'import sys,yaml,pathlib; p=pathlib.Path("gpt-project.yaml"); c=yaml.safe_load(p.read_text()); c["project"]["version"]=sys.argv[1]; p.write_text(yaml.safe_dump(c,sort_keys=False,allow_unicode=True))' "$VERSION"
+          python scripts/build_distributions.py --version "$VERSION"
+          python scripts/validate_distributions.py
+          python scripts/validate_generated_delivery.py --project-root . --dist-dir dist --version "$VERSION" --require-current-targets
+          python scripts/validate-migrated-parity.py
+          (cd dist && sha256sum -c SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
         with:
-          name: it-strategen-myndigheter-${{ steps.release_tag.outputs.tag }}
-          path: release-dist/*
+          name: it-strategen-myndigheter-release
+          path: dist/*
           if-no-files-found: error
-          retention-days: 30
-
-      - name: Attach artifacts to GitHub Release
+      - name: Attach artifacts to release
         if: github.event_name == 'release'
         env:
           GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: gh release upload "${{ steps.release_tag.outputs.tag }}" release-dist/* --clobber
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" dist/* --clobber
